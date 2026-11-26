@@ -9,6 +9,7 @@ class LinkedList:
         self.head = None
         # number of nodes
         self.n = 0
+        
 
     def __len__(self):
         return self.n
@@ -226,31 +227,71 @@ class LinkedList:
             
         return curr.data
 
+    def middle(self):
+        if self.head is None:
+            return self.head  
 
+        
+        if self.head.next is None:
+            self.head = None
+            
+
+        prev = None
+        single = self.head
+        double = self.head
+
+        while double is not None and double.next is not None:
+            prev = single
+            single = single.next
+            double = double.next.next
+        
+        prev.next = single.next
+
+    def pairWiseSwap(self):
+        curr = self.head
+        
+        while curr is not None and curr.next is not None:
+            first = curr.data
+            next = curr.next.data
+            
+            curr.data = next
+            curr.next.data = first
+            
+            # increment
+            curr = curr.next.next
+            
+        
+        return self.head     
 
 
 
 
 
 a = LinkedList()
+b = LinkedList()
 
-a.append(1)
-a.append(2)
-a.append(3)
-a.append(4)
-a.append(5)
-a.append(6)
-a.append(7)
-a.append(8)
 a.append(9)
+a.append(10)
+
+b.append(5)
+b.append(4)
+b.append(3)
+b.append(2)
+b.append(1)
+b.append(6)
 
 
-# print(len(a))
 print(a)
+print(b)
 
+def mergeLLs(a, b):
+    curr = a
 
+    while a != None:
+        print(a)
+        a = a.next
 
-print(a.find_k(2))
+mergeLLs(a, b)
 
 
 

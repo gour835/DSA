@@ -32,6 +32,66 @@ class Queue:
 
         return result[:-2]
 
+class myQueue:
+    def __init__(self):
+        self.front = None
+        self.rear = None
+        self.n = 0
+
+    def isEmpty(self):
+        return self.n == 0
+        
+    def enqueue(self, x):
+        # Add element x to the rear
+        new_node = Node(x)
+        
+        if self.front == None and self.rear == None:
+            self.front = new_node
+            self.rear = new_node
+        else:
+            new_node.next = self.rear
+            self.rear = new_node
+            
+        self.n += 1
+        
+    def dequeue(self):
+        # Remove the front element
+        if self.rear == None and self.front == None:
+            print('queue overflow')
+            return 
+        
+        self.n -= 1
+        if self.front == self.rear:
+            val = self.front.data
+            self.front = None
+            self.rear = None
+            return val
+         
+        curr = self.rear
+        
+        while curr.next.next != None:
+            curr = curr.next
+        
+        # now curr.next is front
+        front_node = curr.next
+        
+        curr.next = curr.next.next # curr.next = None
+        
+        self.front = curr
+        return front_node.data
+
+    def getFront(self):
+        # Return front element
+        # return -1 if empty
+        if self.front == None:
+            return -1
+        else:
+            return self.front.data
+        
+
+    def size(self):
+        # Return current size
+        return self.n
 
 
 q = Queue()
